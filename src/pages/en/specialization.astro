@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('specialization.title')}>
+  <h1>{t('specialization.title')}</h1>
+
+  <section class="block">
+    <h2>{t('specialization.education.title')}</h2>
+    <p>{t('specialization.education.body')}</p>
+  </section>
+
+  <section class="block">
+    <h2>{t('specialization.lines.title')}</h2>
+    <p>{t('specialization.lines.body')}</p>
+  </section>
+
+  <section class="block">
+    <h2>{t('specialization.tech.title')}</h2>
+    <p>{t('specialization.tech.body')}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    padding-block: var(--space-12) var(--space-6);
+  }
+
+  .block {
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+</style>

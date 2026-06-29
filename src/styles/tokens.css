@@ -1,0 +1,54 @@
+/*
+  Sistema de tokens de diseño — PLACEHOLDER.
+  Estos valores se redefinirán por completo en la Fase 2 (identidad visual).
+  Lo importante en esta fase es que TODO el sitio consuma estas variables,
+  nunca valores sueltos en los componentes, para que un cambio aquí se
+  propague a todo el sitio.
+*/
+
+:root {
+  /* Color */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f4f2;
+  --color-text: #14161a;
+  --color-text-muted: #5a5f66;
+  --color-accent: #2b5fff;
+  --color-border: #e3e3e0;
+
+  /* Tipografía */
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.5rem;
+
+  /* Espaciado (escala 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --content-max-width: 72rem;
+  --radius: 4px;
+
+  /* Movimiento */
+  --transition-base: 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-base: 0ms;
+  }
+}

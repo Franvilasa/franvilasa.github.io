@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('nav.home')}>
+  <section class="hero">
+    <h1>{t('home.hero.title')}</h1>
+    <p class="hero__subtitle">{t('home.hero.subtitle')}</p>
+  </section>
+
+  <section class="about">
+    <h2>{t('home.about.title')}</h2>
+    <p>{t('home.about.body')}</p>
+  </section>
+
+  <nav class="quick-links" aria-label="Sections">
+    <a href="/en/specialization">{t('nav.specialization')}</a>
+    <a href="/en/projects">{t('nav.projects')}</a>
+    <a href="/en/contact">{t('nav.contact')}</a>
+  </nav>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    line-height: 1.1;
+    max-width: 40ch;
+  }
+
+  .hero__subtitle {
+    color: var(--color-text-muted);
+    max-width: 50ch;
+    font-size: var(--fs-lg);
+  }
+
+  .about {
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .quick-links {
+    display: flex;
+    gap: var(--space-4);
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .quick-links a {
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--fs-sm);
+  }
+</style>

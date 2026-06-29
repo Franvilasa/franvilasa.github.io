@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('projects.title')}>
+  <h1>{t('projects.title')}</h1>
+  <p class="intro">{t('projects.intro')}</p>
+
+  <article class="featured">
+    <span class="featured__label">{t('projects.featured.label')}</span>
+    <h2>{t('projects.featured.title')}</h2>
+    <p>{t('projects.featured.body')}</p>
+  </article>
+</BaseLayout>
+
+<style>
+  h1 {
+    padding-block: var(--space-12) var(--space-2);
+  }
+
+  .intro {
+    color: var(--color-text-muted);
+    padding-bottom: var(--space-8);
+  }
+
+  .featured {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-8);
+    background: var(--color-bg-alt);
+  }
+
+  .featured__label {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+  }
+</style>

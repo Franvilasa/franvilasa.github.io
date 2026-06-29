@@ -1,0 +1,36 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© {year} Fran Vila</span>
+    <span class="footer__contact-link">
+      <a href={lang === 'es' ? '/contact' : '/en/contact'}>{t('nav.contact')}</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-24);
+  }
+
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+  }
+
+  .footer__contact-link a {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
