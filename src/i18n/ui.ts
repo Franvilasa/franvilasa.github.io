@@ -15,8 +15,8 @@ export const ui = {
     'home.hero.title': 'Título provisional — posicionamiento como investigador',
     'home.hero.subtitle':
       'Soy investigador y analista de datos orientado a transformar preguntas complejas en evidencia útil mediante estadística, programación y visualización.',
-    'home.about.title': 'Sobre mí',
-    'home.about.body': 'Texto pendiente de redacción (Fase 3).',
+    'home.about.title': 'Más',
+    'home.about.body': 'Un poco más sobre mí, mi formación y cómo trabajo.',
 
     'specialization.title': 'Especialización',
     'specialization.education.title': 'Formación',
@@ -34,6 +34,10 @@ export const ui = {
 
     'contact.title': 'Contacto',
     'contact.intro': 'Pendiente de contenido (Fase 5).',
+
+    'more.title': 'Más sobre mí',
+    'more.name': 'Francisco Vicente Lasa',
+    'more.body': 'Texto pendiente de redacción (Fase 3).',
   },
   en: {
     'nav.home': 'Home',
@@ -44,8 +48,8 @@ export const ui = {
     'home.hero.title': 'Placeholder title — researcher positioning',
     'home.hero.subtitle':
       'I am a researcher and data analyst focused on turning complex questions into useful evidence through statistics, programming and visualization.',
-    'home.about.title': 'About me',
-    'home.about.body': 'Content pending (Phase 3).',
+    'home.about.title': 'More',
+    'home.about.body': 'A bit more about me, my background, and how I work.',
 
     'specialization.title': 'Specialization',
     'specialization.education.title': 'Education',
@@ -63,5 +67,9 @@ export const ui = {
 
     'contact.title': 'Contact',
     'contact.intro': 'Content pending (Phase 5).',
+
+    'more.title': 'More about me',
+    'more.name': 'Francisco Vicente Lasa',
+    'more.body': 'Content pending (Phase 3).',
   },
 } as const;

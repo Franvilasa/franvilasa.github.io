@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// TODO: sustituir por el asset real (import desde src/assets/) cuando esté
+// decidida la versión final de la ilustración (ver 02-spec-home.md §2.1).
+const avatarSrc = '/avatar-placeholder.png';
+---
+
+<BaseLayout title={t('more.title')}>
+  <section class="more">
+    <img class="more__avatar" src={avatarSrc} alt="" width="160" height="160" />
+    <h1>{t('more.name')}</h1>
+    <p>{t('more.body')}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .more {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .more__avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--space-6);
+  }
+
+  .more h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    line-height: 1.1;
+    max-width: 40ch;
+  }
+
+  .more p {
+    color: var(--color-text-muted);
+    max-width: 50ch;
+    font-size: var(--fs-lg);
+  }
+</style>

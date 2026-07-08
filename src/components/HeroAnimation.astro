@@ -1,0 +1,124 @@
+---
+// HeroAnimation.astro
+//
+// Placeholder explícito (ver 02-spec-home.md §2.4): líneas onduladas simples.
+// Se sustituirá más adelante. Aislado a propósito: cambiar la lógica interna
+// de este componente no debe requerir tocar Hero.astro ni Navbar.astro.
+//
+// Lee el color exclusivamente desde --color-accent-rgb (tokens.css), nunca
+// hardcodeado — así un cambio de paleta se propaga solo.
+//
+// No usa client:visible (esa directiva es solo para componentes de framework
+// como React/Vue). El lazy-start se hace aquí con IntersectionObserver.
+---
+
+<canvas id="hero-animation-canvas" class="hero-animation" aria-hidden="true"></canvas>
+
+<style>
+  .hero-animation {
+    width: 100%;
+    height: 200px;
+    display: block;
+  }
+</style>
+
+<script>
+  const LINE_COUNT = 5;
+  const SLOWDOWN_AFTER_MS = 6000;
+
+  function initHeroAnimation(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const accentRgb =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-accent-rgb")
+        .trim() || "91, 127, 140";
+
+    let width = 0;
+    let height = 0;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      ctx!.scale(2, 2);
+    }
+    resize();
+
+    const lines = Array.from({ length: LINE_COUNT }, () => ({
+      y0: 20 + Math.random() * (height - 40),
+      y1: 20 + Math.random() * (height - 40),
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.4 + Math.random() * 0.3,
+    }));
+
+    let t = 0;
+    let slow = false;
+    let running = true;
+
+    function draw() {
+      if (!running) return;
+      t += slow ? 0.005 : 0.015;
+      ctx!.clearRect(0, 0, width, height);
+      lines.forEach((line, i) => {
+        ctx!.beginPath();
+        for (let x = 0; x <= width; x += 4) {
+          const progress = x / width;
+          const y =
+            line.y0 +
+            (line.y1 - line.y0) * progress +
+            Math.sin(progress * 6 + t * line.speed + line.phase) * 10;
+          if (x === 0) ctx!.moveTo(x, y);
+          else ctx!.lineTo(x, y);
+        }
+        ctx!.strokeStyle = `rgba(${accentRgb}, ${0.18 + (0.1 * i) / LINE_COUNT})`;
+        ctx!.lineWidth = 1.2;
+        ctx!.stroke();
+      });
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+    setTimeout(() => {
+      slow = true;
+    }, SLOWDOWN_AFTER_MS);
+
+    window.addEventListener("resize", resize);
+
+    // Pausa el bucle si el canvas sale de pantalla (scroll), lo retoma al volver
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !running) {
+            running = true;
+            draw();
+          } else if (!entry.isIntersecting) {
+            running = false;
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    visibilityObserver.observe(canvas);
+  }
+
+  // Lazy-start: no inicializar hasta que el hero entre en el viewport
+  const canvasEl = document.getElementById("hero-animation-canvas");
+  if (canvasEl instanceof HTMLCanvasElement) {
+    const startObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            initHeroAnimation(canvasEl);
+            obs.disconnect();
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    startObserver.observe(canvasEl);
+  }
+</script>

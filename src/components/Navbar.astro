@@ -6,8 +6,10 @@ const t = useTranslations(lang);
 
 const base = lang === 'es' ? '' : '/en';
 
+// "Inicio" se elimina: el avatar/marca ya hace esa función (vuelve a "/").
+// "Más" NO va aquí — sustituye a la sección "Sobre mí" dentro de Inicio,
+// no es una pestaña de navbar (ver 03-spec-estado-pendientes-home.md §1).
 const links = [
-  { href: `${base}/`, label: t('nav.home') },
   { href: `${base}/specialization`, label: t('nav.specialization') },
   { href: `${base}/projects`, label: t('nav.projects') },
   { href: `${base}/contact`, label: t('nav.contact') },
@@ -16,11 +18,18 @@ const links = [
 // Construye la ruta equivalente en el otro idioma manteniendo la misma página.
 const currentPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
 const altLangHref = lang === 'es' ? `/en${currentPath}` : currentPath;
+
+// TODO: sustituir por el asset real (import desde src/assets/) cuando esté
+// decidida la versión final de la ilustración (ver 02-spec-home.md §2.1).
+const avatarSrc = '/avatar-placeholder.png';
 ---
 
 <header class="navbar">
   <div class="container navbar__inner">
-    <a class="navbar__brand" href={base + '/'}>Fran Vila</a>
+    <a class="navbar__brand" href={base + '/'}>
+      <img class="navbar__avatar" src={avatarSrc} alt="" width="44" height="44" />
+      <span>FVL</span>
+    </a>
 
     <nav class="navbar__links" aria-label="Main">
       {links.map((link) => (
@@ -49,10 +58,23 @@ const altLangHref = lang === 'es' ? `/en${currentPath}` : currentPath;
   }
 
   .navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     font-family: var(--font-display);
     font-weight: 600;
     text-decoration: none;
     font-size: var(--fs-lg);
+    color: var(--color-text);
+  }
+
+  .navbar__avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
   }
 
   .navbar__links {
