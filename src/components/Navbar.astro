@@ -9,10 +9,10 @@ const base = lang === 'es' ? '' : '/en';
 // "Inicio" se elimina: el avatar/marca ya hace esa función (vuelve a "/").
 // "Más" NO va aquí — sustituye a la sección "Sobre mí" dentro de Inicio,
 // no es una pestaña de navbar (ver 03-spec-estado-pendientes-home.md §1).
-const links = [
-  { href: `${base}/specialization`, label: t('nav.specialization') },
-  { href: `${base}/projects`, label: t('nav.projects') },
-  { href: `${base}/contact`, label: t('nav.contact') },
+const navItems = [
+  { path: '/specialization', label: t('nav.specialization') },
+  { path: '/projects', label: t('nav.projects') },
+  { path: '/contact', label: t('nav.contact') },
 ];
 
 // Construye la ruta equivalente en el otro idioma manteniendo la misma página.
@@ -32,8 +32,10 @@ const avatarSrc = '/avatar-placeholder.png';
     </a>
 
     <nav class="navbar__links" aria-label="Main">
-      {links.map((link) => (
-        <a href={link.href}>{link.label}</a>
+      {navItems.map((item) => (
+        <a href={base + item.path} class:list={[{ 'is-active': currentPath === item.path }]}>
+          {item.label}
+        </a>
       ))}
     </nav>
 
@@ -79,18 +81,26 @@ const avatarSrc = '/avatar-placeholder.png';
 
   .navbar__links {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--space-2);
   }
 
   .navbar__links a {
     text-decoration: none;
     color: var(--color-text-muted);
     font-size: var(--fs-sm);
-    transition: color var(--transition-base);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius);
+    transition: color var(--transition-base), background-color var(--transition-base);
   }
 
   .navbar__links a:hover {
     color: var(--color-text);
+  }
+
+  .navbar__links a.is-active {
+    color: var(--color-text);
+    background: rgba(var(--color-accent-rgb), 0.14);
+    font-weight: 600;
   }
 
   .navbar__lang {
@@ -104,7 +114,7 @@ const avatarSrc = '/avatar-placeholder.png';
 
   @media (max-width: 640px) {
     .navbar__links {
-      gap: var(--space-3);
+      gap: var(--space-1);
     }
   }
 </style>

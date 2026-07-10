@@ -1,0 +1,28 @@
+
+1 Machine Learning:
+curvas_transicion.gif -> Análisis de curvas de transición
+mapa_clubes_animado_ligero.gif -> Estudio de clubes de convergencia por renta per cápita
+ml-05-cluster.JPG -> segmentación de muestras con k-means
+ml-01-decision-tree.png -> ejemplo de uso de arboles de decisiones y random forest
+
+2 Modelos predictivos:
+prediccion-01-variables-macro.PNG -> Predicción demanda turísca SARIMA
+predicciones_macro.PNG -> predicción modelos macroeconomicos
+
+3 Estadística aplicada y econometría:
+predicciones_cointegracion.PNG -> modelos de cointegración VECM (vector correccion errores)
+dl-04-comparativa-predictiva.PNG -> comparacion de modelos predictivos
+econometria-01-ljungbox-holtwinters.PNG -> analisis de correlación de los residuos en series temporales
+
+4 Agent-Based Models:
+juegos-04-juego-bayesiano.PNG -> Teoría de Juegos aplicada a los mercados financieros
+juegos-02-abm-simulacion.PNG -> Simulados de patrones endógenos emergentes
+ 
+5 EDA / ETL / Pipelines:
+SQL_beauty.PNG -> Consultas en SQL Server con CTE y funciones de agregación
+modelo_estrella.PNG -> modelo de datos tipo estrella en Power BI
+
+6 Sistemas de trading algorítmico:
+trading-05-scroll-codigo.mp4 -> Desarrollo de bots con Spec Driven Developement
+trading-01-bot-mt5.PNG -> modelos de probabilidad condicionada aplicados al FOREX
+ml-02-lasso-cv.png -> selección de features, regularizacion Lasso 

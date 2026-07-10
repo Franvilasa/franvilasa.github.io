@@ -1,37 +1,442 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { education } from '../../data/education';
+import { workLines, workImages } from '../../data/workLines';
+import { technologies } from '../../data/technologies';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
 <BaseLayout title={t('specialization.title')}>
-  <h1>{t('specialization.title')}</h1>
-
-  <section class="block">
+  <section class="block education-block">
     <h2>{t('specialization.education.title')}</h2>
-    <p>{t('specialization.education.body')}</p>
+    <ul class="education-list">
+      {education.map((item) => (
+        <li class="education-item">
+          <div class="education-text">
+            <h3>{t(item.titleKey)}</h3>
+            <p>{t(item.bodyKey)}</p>
+          </div>
+          <img src={item.logo} alt={t(item.titleKey)} class="education-logo" loading="lazy" />
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="block">
+  <section class="block lines-block">
     <h2>{t('specialization.lines.title')}</h2>
-    <p>{t('specialization.lines.body')}</p>
+
+    <div class="lines-layout">
+      <ul class="lines-list" id="wl-lines">
+        {workLines.map((line) => (
+          <li class="lines-item" data-line={line.id}>
+            <img src={line.icon} alt="" class="lines-icon" aria-hidden="true" />
+            <span>{t(line.nameKey)}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="carousel" id="wl-carousel">
+        <div class="carousel-card">
+          <p class="carousel-caption" id="wl-caption" aria-live="polite"></p>
+
+          <div class="carousel-viewport">
+            {workImages.map((item) => (
+              item.type === 'video' ? (
+                <video
+                  class="carousel-item"
+                  data-line={item.lineId}
+                  data-caption={t(item.captionKey)}
+                  src={item.src}
+                  muted
+                  playsinline
+                />
+              ) : (
+                <img
+                  class="carousel-item"
+                  data-line={item.lineId}
+                  data-caption={t(item.captionKey)}
+                  src={item.src}
+                  alt={t(item.captionKey)}
+                  loading="lazy"
+                />
+              )
+            ))}
+
+            <button class="carousel-arrow carousel-arrow-prev" id="wl-prev" aria-label="Anterior" type="button">‹</button>
+            <button class="carousel-arrow carousel-arrow-next" id="wl-next" aria-label="Siguiente" type="button">›</button>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="wl-dots">
+          {workImages.map((_, i) => (
+            <button class="carousel-dot" data-index={i} aria-label={`Ir a la imagen ${i + 1}`} type="button" />
+          ))}
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="block">
+  <section class="block tech-block">
     <h2>{t('specialization.tech.title')}</h2>
-    <p>{t('specialization.tech.body')}</p>
+    <ul class="tech-grid">
+      {technologies.map((item) => (
+        <li class="tech-tile">
+          <span class="tech-tile-label">{t(item.nameKey)}</span>
+          <img src={item.logo} alt="" class="tech-tile-logo" aria-hidden="true" loading="lazy" />
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
-  h1 {
-    padding-block: var(--space-12) var(--space-6);
+  .block:first-of-type {
+    border-top: none;
+    padding-block-start: var(--space-4);
   }
 
   .block {
     padding-block: var(--space-8);
     border-top: 1px solid var(--color-border);
   }
+
+  .education-list {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .education-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-6);
+    transition: border-color var(--transition-base);
+  }
+
+  .education-item:hover {
+    border-color: var(--color-accent);
+  }
+
+  .education-text {
+    min-width: 0;
+  }
+
+  .education-text h3 {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    margin: 0 0 var(--space-1);
+    color: var(--color-text);
+  }
+
+  .education-text p {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .education-logo {
+    height: 40px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 560px) {
+    .education-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .education-logo {
+      align-self: flex-end;
+    }
+  }
+
+  .lines-block {
+    background: var(--color-bg-alt);
+    padding-inline: var(--space-6);
+    /* margin-inline: calc(-1 * var(--space-6)); */
+    border-radius: var(--radius);
+  }
+
+  .lines-layout {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+    align-items: stretch;
+  }
+
+  .carousel {
+    position: relative;
+    flex: 2;
+    min-width: 0;
+  }
+
+  .carousel-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+
+  .carousel-caption {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .carousel-viewport {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+
+  .carousel-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+  }
+
+  .carousel-item.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: var(--fs-lg);
+    cursor: pointer;
+    transition: background var(--transition-base);
+    z-index: 1;
+  }
+
+  .carousel-arrow:hover {
+    background: var(--color-accent);
+  }
+
+  .carousel-arrow-prev {
+    left: var(--space-3);
+  }
+
+  .carousel-arrow-next {
+    right: var(--space-3);
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-border);
+    cursor: pointer;
+    padding: 0;
+    transition: background var(--transition-base);
+  }
+
+  .carousel-dot.is-active {
+    background: var(--color-accent);
+  }
+
+  .lines-list {
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+
+  .lines-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+    transition: color var(--transition-base), background var(--transition-base);
+  }
+
+  .lines-item.is-active {
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    font-weight: 600;
+  }
+
+  .lines-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 720px) {
+    .lines-layout {
+      flex-direction: column;
+    }
+
+    .lines-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  .tech-grid {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  .tech-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-2);
+    text-align: center;
+    transition: border-color var(--transition-base);
+  }
+
+  .tech-tile:hover {
+    border-color: var(--color-accent);
+  }
+
+  .tech-tile-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .tech-tile-logo {
+    height: 28px;
+    width: auto;
+    max-width: 60px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition: filter var(--transition-base), opacity var(--transition-base);
+  }
+
+  .tech-tile:hover .tech-tile-logo {
+    filter: none;
+    opacity: 1;
+  }
+
+  @media (max-width: 560px) {
+    .tech-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 </style>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#wl-carousel .carousel-item'));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('#wl-dots .carousel-dot'));
+  const lineEls = Array.from(document.querySelectorAll<HTMLElement>('#wl-lines .lines-item'));
+  const captionEl = document.getElementById('wl-caption');
+  const prevBtn = document.getElementById('wl-prev');
+  const nextBtn = document.getElementById('wl-next');
+  const carousel = document.getElementById('wl-carousel');
+
+  const IMAGE_DURATION = 3000;
+  const VIDEO_MAX_DURATION = 10000;
+
+  let current = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let videoMaxTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function clearTimers() {
+    clearTimeout(timer);
+    clearTimeout(videoMaxTimer);
+  }
+
+  function show(index: number) {
+    clearTimers();
+    items.forEach((item) => {
+      if (item.tagName === 'VIDEO') (item as HTMLVideoElement).pause();
+    });
+
+    current = (index + items.length) % items.length;
+    const active = items[current];
+
+    items.forEach((item, i) => item.classList.toggle('is-active', i === current));
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+
+    const lineId = active.dataset.line;
+    lineEls.forEach((el) => el.classList.toggle('is-active', el.dataset.line === lineId));
+
+    if (captionEl) captionEl.textContent = active.dataset.caption ?? '';
+
+    if (active.tagName === 'VIDEO') {
+      const video = active as HTMLVideoElement;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      video.addEventListener('ended', next, { once: true });
+      videoMaxTimer = setTimeout(next, VIDEO_MAX_DURATION);
+    } else {
+      timer = setTimeout(next, IMAGE_DURATION);
+    }
+  }
+
+  function next() {
+    show(current + 1);
+  }
+
+  function prev() {
+    show(current - 1);
+  }
+
+  prevBtn?.addEventListener('click', prev);
+  nextBtn?.addEventListener('click', next);
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+  carousel?.addEventListener('mouseenter', clearTimers);
+  carousel?.addEventListener('mouseleave', () => show(current));
+
+  if (items.length) show(0);
+</script>
+
