@@ -4,7 +4,7 @@
 
 export const education = [
   {
-    logo: '/logos/uned.jpg',
+    logo: '/logos/uned.svg',
     titleKey: 'specialization.education.item1.title',
     bodyKey: 'specialization.education.item1.body',
   },
