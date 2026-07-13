@@ -35,15 +35,17 @@ const t = useTranslations(lang);
 <style>
   /* Reduce el padding superior inicial excesivo para acercarlo al Navbar */
   .hero-title-section {
-    padding-block: var(--space-8) var(--space-6);
+    padding-block: var(--space-6) var(--space-4);
   }
 
   .hero-title-section h1 {
     font-family: var(--font-display);
-    font-size: var(--fs-3xl);
+    font-size: var(--fs-3xl); 
+    font-weight: 700;
     line-height: 1.1;
-    max-width: 40ch;
+    max-width: 55ch; 
     margin: 0;
+    letter-spacing: -0.02em;
   }
 
   /* Añade un espacio controlado debajo del GIF antes del subtítulo */
@@ -53,8 +55,9 @@ const t = useTranslations(lang);
 
   .hero__subtitle {
     color: var(--color-ink-muted);
-    max-width: 50ch;
+    max-width: 70ch;
     font-size: var(--fs-lg);
+    line-height: 1.4;
     margin: 0;
   }
 
@@ -76,6 +79,10 @@ const t = useTranslations(lang);
   .about__link:hover h2,
   .about__link:focus h2 {
     color: var(--color-accent);
+  }
+
+  .about__link p {
+    color: var(--color-ink-muted);
   }
 
   .quick-links {

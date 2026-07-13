@@ -1,4 +1,4 @@
-export const languages = {
+﻿export const languages = {
   es: 'Español',
   en: 'English',
 };
@@ -12,9 +12,9 @@ export const ui = {
     'nav.projects': 'Proyectos',
     'nav.contact': 'Contacto',
 
-    'home.hero.title': 'Título provisional — posicionamiento como investigador',
+    'home.hero.title': 'Investigación Económica y Análisis de Datos',
     'home.hero.subtitle':
-      'Soy investigador y analista de datos orientado a transformar preguntas complejas en evidencia útil mediante estadística, programación y visualización.',
+      'Consultoría cuantitativa, inteligencia empresarial y estrategia. Innovación y soluciones metodológicas para economía aplicada.',
     'home.about.title': 'Más',
     'home.about.body': 'Un poco más sobre mí, mi formación y cómo trabajo.',
 
@@ -36,7 +36,7 @@ export const ui = {
 
     'specialization.lines.title': 'Líneas de trabajo y métodos',
     'specialization.lines.body':
-      'Una muestra visual de los métodos y técnicas que aplico en investigación y análisis de datos.',
+      'Una muestra visual de los métodos and técnicas que aplico en investigación y análisis de datos.',
 
     'specialization.lines.ml.name': 'Machine Learning',
     'specialization.lines.predictive.name': 'Modelos predictivos',

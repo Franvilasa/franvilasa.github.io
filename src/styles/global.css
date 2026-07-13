@@ -1,4 +1,9 @@
-@import './tokens.css';
+﻿@import './tokens.css';
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f8f9fa;
+}
 
 *,
 *::before,
