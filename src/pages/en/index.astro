@@ -1,73 +1,110 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroAnimation from '../../components/HeroAnimation.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
+
 <BaseLayout title={t('nav.home')}>
-  <section class="hero">
+  <section class="hero-title-section">
     <h1>{t('home.hero.title')}</h1>
-    <p class="hero__subtitle">{t('home.hero.subtitle')}</p>
-    <HeroAnimation />
   </section>
+
+  <HeroAnimation />
+
+  <section class="hero-subtitle-section">
+    <p class="hero__subtitle">{t('home.hero.subtitle')}</p>
+  </section>
+
   <section class="about">
     <a href="/en/more" class="about__link">
       <h2>{t('home.about.title')}</h2>
       <p>{t('home.about.body')}</p>
     </a>
   </section>
+
   <nav class="quick-links" aria-label="Sections">
     <a href="/en/specialization">{t('nav.specialization')}</a>
     <a href="/en/projects">{t('nav.projects')}</a>
     <a href="/en/contact">{t('nav.contact')}</a>
   </nav>
 </BaseLayout>
+
 <style>
-  .hero {
-    padding-block: var(--space-16) var(--space-12);
+  .hero-title-section {
+    padding-block: var(--space-6) var(--space-4);
   }
-  .hero h1 {
+
+  .hero-title-section h1 {
     font-family: var(--font-display);
-    font-size: var(--fs-3xl);
+    font-size: var(--fs-3xl); 
+    font-weight: 700;
     line-height: 1.1;
-    max-width: 40ch;
+    max-width: 55ch; 
+    margin: 0;
+    letter-spacing: -0.02em;
   }
+
+  .hero-subtitle-section {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
   .hero__subtitle {
-    color: var(--color-text-muted);
-    max-width: 50ch;
+    color: var(--color-ink-muted);
+    max-width: 70ch;
     font-size: var(--fs-lg);
+    line-height: 1.4;
+    margin: 0;
   }
+
   .about {
     padding-block: var(--space-12);
     border-top: 1px solid var(--color-border);
   }
+
   .about__link {
     display: block;
     text-decoration: none;
     color: inherit;
   }
+
   .about__link h2 {
     transition: color var(--transition-base);
   }
+
   .about__link:hover h2,
-  .about__link:focus-visible h2 {
+  .about__link:focus h2 {
     color: var(--color-accent);
   }
+
   .about__link p {
-    color: var(--color-text-muted);
+    color: var(--color-ink-muted);
   }
+
   .quick-links {
     display: flex;
     gap: var(--space-4);
-    padding-block: var(--space-12);
-    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6) var(--space-12);
   }
+
   .quick-links a {
-    text-decoration: none;
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-2) var(--space-4);
-    font-size: var(--fs-sm);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: 500;
+    transition: all var(--transition-base);
+  }
+
+  .quick-links a:hover,
+  .quick-links a:focus {
+    background-color: var(--color-accent);
+    color: var(--color-bg-alt);
+    border-color: var(--color-accent);
   }
 </style>

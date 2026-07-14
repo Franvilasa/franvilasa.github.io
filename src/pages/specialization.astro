@@ -31,7 +31,7 @@ const t = useTranslations(lang);
     <div class="lines-layout">
       <ul class="lines-list" id="wl-lines">
         {workLines.map((line) => (
-          <li class="lines-item" data-line={line.id}>
+          <li class="lines-item" data-line={line.id} tabindex="0" role="button">
             <img src={line.icon} alt="" class="lines-icon" aria-hidden="true" />
             <span>{t(line.nameKey)}</span>
           </li>
@@ -292,6 +292,7 @@ const t = useTranslations(lang);
     border-radius: var(--radius);
     color: var(--color-text-muted);
     font-size: var(--fs-sm);
+    cursor: pointer;
     transition: color var(--transition-base), background var(--transition-base);
   }
 
@@ -429,6 +430,23 @@ const t = useTranslations(lang);
   function prev() {
     show(current - 1);
   }
+
+  // Selector: clic (o Enter/Espacio) en una línea salta a su primera imagen.
+  function goToLine(lineId: string | undefined) {
+    if (!lineId) return;
+    const index = items.findIndex((item) => item.dataset.line === lineId);
+    if (index !== -1) show(index);
+  }
+
+  lineEls.forEach((el) => {
+    el.addEventListener('click', () => goToLine(el.dataset.line));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); // evita el scroll de página al pulsar espacio
+        goToLine(el.dataset.line);
+      }
+    });
+  });
 
   prevBtn?.addEventListener('click', prev);
   nextBtn?.addEventListener('click', next);

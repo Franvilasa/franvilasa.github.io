@@ -1,23 +1,23 @@
 ﻿export const languages = {
   es: 'Español',
   en: 'English',
-};
-
-export const defaultLang = 'es';
-
-export const ui = {
+ };
+ 
+ export const defaultLang = 'es';
+ 
+ export const ui = {
   es: {
     'nav.home': 'Inicio',
     'nav.specialization': 'Especialización',
     'nav.projects': 'Proyectos',
     'nav.contact': 'Contacto',
-
+ 
     'home.hero.title': 'Investigación Económica y Análisis de Datos',
     'home.hero.subtitle':
       'Consultoría cuantitativa, inteligencia empresarial y estrategia. Innovación y soluciones metodológicas para economía aplicada.',
     'home.about.title': 'Más',
     'home.about.body': 'Un poco más sobre mí, mi formación y cómo trabajo.',
-
+ 
     'specialization.title': 'Especialización',
     'specialization.education.title': 'Formación',
     'specialization.education.item1.title': 'Máster Oficial en Investigación en Economía — UNED',
@@ -29,55 +29,57 @@ export const ui = {
     'specialization.education.item3.title': 'Grado en Ciencias Empresariales — UPV',
     'specialization.education.item3.body':
       'Formación de base en economía y gestión empresarial.',
-    'specialization.education.item4.title':
-      'SAP Certified Associate — SAP S/4HANA Cloud, Financial Accounting',
+    'specialization.education.item4.title': 'Consultor Funcional SAP — Homologación SAP SE',
     'specialization.education.item4.body':
-      'Certificación en gestión y consultoría sobre sistemas SAP.',
-
-    'specialization.lines.title': 'Líneas de trabajo y métodos',
-    'specialization.lines.body':
-      'Una muestra visual de los métodos and técnicas que aplico en investigación y análisis de datos.',
-
+      'Especialización en procesos de negocio e integración de sistemas ERP.',
+ 
+    'specialization.lines.title': 'Líneas de Trabajo',
+    // Nombres de las 6 líneas (workLines.ts) — faltaban, causaban texto
+    // vacío junto a los iconos.
     'specialization.lines.ml.name': 'Machine Learning',
     'specialization.lines.predictive.name': 'Modelos predictivos',
     'specialization.lines.econometrics.name': 'Estadística aplicada y econometría',
     'specialization.lines.abm.name': 'Agent-Based Models',
     'specialization.lines.eda.name': 'EDA / ETL / Pipelines',
-    'specialization.lines.trading.name': 'Sistemas de trading algorítmico',
-
-    'specialization.lines.images.curvasTransicion.caption': 'Análisis de curvas de transición',
-    'specialization.lines.images.mapaClubes.caption':
-      'Estudio de clubes de convergencia por renta per cápita',
-    'specialization.lines.images.mlCluster.caption': 'Segmentación de muestras con k-means',
-    'specialization.lines.images.mlDecisionTree.caption':
-      'Ejemplo de uso de árboles de decisión y random forest',
-    'specialization.lines.images.prediccionTuristica.caption':
-      'Predicción de demanda turística con SARIMA',
-    'specialization.lines.images.prediccionMacro.caption':
-      'Predicción de modelos macroeconómicos',
-    'specialization.lines.images.cointegracionVecm.caption':
-      'Modelos de cointegración VECM (vector de corrección de errores)',
-    'specialization.lines.images.comparativaPredictiva.caption':
-      'Comparación de modelos predictivos',
-    'specialization.lines.images.ljungboxHoltwinters.caption':
-      'Análisis de correlación de los residuos en series temporales',
-    'specialization.lines.images.juegoBayesiano.caption':
-      'Teoría de juegos aplicada a los mercados financieros',
-    'specialization.lines.images.abmSimulacion.caption':
-      'Simulación de patrones endógenos emergentes',
-    'specialization.lines.images.sqlBeauty.caption':
-      'Consultas en SQL Server con CTE y funciones de agregación',
-    'specialization.lines.images.modeloEstrella.caption':
-      'Modelo de datos tipo estrella en Power BI',
+    'specialization.lines.trading.name': 'Trading algorítmico',
+    'specialization.lines.item1.title': 'Modelización Macroeconómica y Series Temporales',
+    'specialization.lines.item1.body':
+      'Modelos ARIMA, VAR y cointegración aplicados a la predicción y análisis de coyuntura económica.',
+    'specialization.lines.item2.title': 'Microeconometría Avanzada y Causal Inference',
+    'specialization.lines.item2.body':
+      'Evaluación de políticas públicas mediante modelos logit/probit, datos de panel y técnicas de diferencias en diferencias.',
+    'specialization.lines.item3.title': 'Ciencia de Datos Funcional y Business Intelligence',
+    'specialization.lines.item3.body':
+      'Devolución de pipelines ETL automatizados en Python/R, modelado de datos en estrella y dashboards ejecutivos.',
+ 
+    'specialization.lines.images.title': 'Evidencia Visual de Proceso Técnico',
+    // Captions que faltaban (workImages.ts las pide, no existían) — BORRADOR, revisar texto.
+    'specialization.lines.images.curvasTransicion.caption': 'Curvas de transición del modelo de convergencia',
+    'specialization.lines.images.mapaClubes.caption': 'Mapa animado de clubes de convergencia',
+    'specialization.lines.images.mlCluster.caption': 'Segmentación mediante clustering',
+    'specialization.lines.images.mlDecisionTree.caption': 'Árbol de decisión aplicado a clasificación',
+    'specialization.lines.images.prediccionTuristica.caption': 'Predicción de variables macroeconómicas',
+    'specialization.lines.images.prediccionMacro.caption': 'Modelo de predicción macroeconómica',
+    'specialization.lines.images.cointegracionVecm.caption': 'Modelo de cointegración (VECM)',
+    'specialization.lines.images.comparativaPredictiva.caption': 'Comparativa de modelos predictivos',
+    'specialization.lines.images.ljungboxHoltwinters.caption': 'Contraste Ljung-Box y modelo Holt-Winters',
+    'specialization.lines.images.juegoBayesiano.caption': 'Simulación de juego bayesiano',
+    'specialization.lines.images.abmSimulacion.caption': 'Simulación basada en agentes (ABM)',
+    'specialization.lines.images.sqlBeauty.caption': 'Consulta SQL de ejemplo',
+    'specialization.lines.images.rStudio.caption':
+      'Entorno RStudio: scripts de limpieza y preparación de datos microeconómicos',
+    'specialization.lines.images.powerBi.caption':
+      'Módulo de expresiones DAX avanzadas y funciones de agregación',
+    'specialization.lines.images.modeloEstrella.caption': 'Modelo de datos en estrella en Power BI',
     'specialization.lines.images.botDevelopment.caption': 'Automatización de bots de trading',
     'specialization.lines.images.botMt5.caption':
-      'Modelos de probabilidad condicionada aplicados al Forex',
+      'Modelos de probabilidad condicional aplicados a Forex',
     'specialization.lines.images.lassoCv.caption':
-      'Selección de variables (features) con regularización Lasso',
-
+      'Selección de características mediante regularización Lasso',
+ 
     'specialization.tech.title': 'Tecnologías',
-    'specialization.tech.body': 'Pendiente de contenido (Fase 3).',
-
+    'specialization.tech.body': 'Contenido pendiente (Fase 3).',
+ 
     'specialization.tech.items.python.name': 'Python',
     'specialization.tech.items.r.name': 'R',
     'specialization.tech.items.sqlserver.name': 'SQL Server',
@@ -85,91 +87,92 @@ export const ui = {
     'specialization.tech.items.excel.name': 'Excel',
     'specialization.tech.items.github.name': 'Git / GitHub',
     'specialization.tech.items.sap.name': 'SAP S/4HANA',
-    'specialization.tech.items.genai.name': 'IA generativa (LLMs)',
-
+    'specialization.tech.items.genai.name': 'IA Generativa (LLMs)',
+ 
     'projects.title': 'Proyectos',
     'projects.intro': 'Selección de casos en proceso de recopilación (Fase 4).',
     'projects.featured.label': 'Proyecto destacado',
     'projects.featured.title': 'Simulador basado en agentes',
-    'projects.featured.body': 'Pendiente de redacción del caso completo.',
-
+    'projects.featured.body': 'Documentación completa del caso en desarrollo.',
+ 
     'contact.title': 'Contacto',
-    'contact.intro': 'Pendiente de contenido (Fase 5).',
-
+    'contact.intro': 'Contenido pendiente (Fase 5).',
+ 
     'more.title': 'Más sobre mí',
     'more.name': 'Francisco Vicente Lasa',
-    'more.body': 'Texto pendiente de redacción (Fase 3).',
+    'more.body': 'Contenido provisional sobre mí.',
   },
   en: {
     'nav.home': 'Home',
     'nav.specialization': 'Specialization',
     'nav.projects': 'Projects',
     'nav.contact': 'Contact',
-
-    'home.hero.title': 'Placeholder title — researcher positioning',
+ 
+    'home.hero.title': 'Economic Research & Data Analysis',
     'home.hero.subtitle':
-      'I am a researcher and data analyst focused on turning complex questions into useful evidence through statistics, programming and visualization.',
+      'Quantitative consulting, business intelligence, and strategy. Innovation and methodological solutions for applied economics.',
     'home.about.title': 'More',
     'home.about.body': 'A bit more about me, my background, and how I work.',
-
+ 
     'specialization.title': 'Specialization',
     'specialization.education.title': 'Education',
-    'specialization.education.item1.title': 'Official Master\u2019s in Economic Research — UNED',
+    'specialization.education.item1.title': 'Official Master’s Degree in Economic Research — UNED',
     'specialization.education.item1.body':
-      'Training focused on applied economic research, with an emphasis on quantitative methods and empirical study design.',
-    'specialization.education.item2.title': 'Official Master\u2019s in Business Intelligence — UNIR',
+      'Research-oriented training in applied economics, emphasizing quantitative methods and empirical study design.',
+    'specialization.education.item2.title': 'Official Master’s Degree in Business Intelligence — UNIR',
     'specialization.education.item2.body':
-      'Data analysis applied to business decision-making.',
-    'specialization.education.item3.title': 'Degree in Business Sciences — UPV',
+      'Data analysis applied to corporate decision-making.',
+    'specialization.education.item3.title': 'Bachelor’s Degree in Business Studies — UPV',
     'specialization.education.item3.body':
       'Foundational training in economics and business management.',
-    'specialization.education.item4.title':
-      'SAP Certified Associate — SAP S/4HANA Cloud, Financial Accounting',
+    'specialization.education.item4.title': 'SAP Functional Consultant — SAP SE Certification',
     'specialization.education.item4.body':
-      'Certification in SAP systems management and consulting.',
-
-    'specialization.lines.title': 'Lines of work and methods',
-    'specialization.lines.body':
-      'A visual sample of the methods and techniques I apply in research and data analysis.',
-
+      'Specialization in business processes and ERP system integration.',
+ 
+    'specialization.lines.title': 'Lines of Work',
     'specialization.lines.ml.name': 'Machine Learning',
     'specialization.lines.predictive.name': 'Predictive models',
-    'specialization.lines.econometrics.name': 'Applied statistics and econometrics',
+    'specialization.lines.econometrics.name': 'Applied statistics & econometrics',
     'specialization.lines.abm.name': 'Agent-Based Models',
     'specialization.lines.eda.name': 'EDA / ETL / Pipelines',
-    'specialization.lines.trading.name': 'Algorithmic trading systems',
-
-    'specialization.lines.images.curvasTransicion.caption': 'Transition curve analysis',
-    'specialization.lines.images.mapaClubes.caption':
-      'Study of convergence clubs by per capita income',
-    'specialization.lines.images.mlCluster.caption': 'Sample segmentation with k-means',
-    'specialization.lines.images.mlDecisionTree.caption':
-      'Example of decision tree and random forest usage',
-    'specialization.lines.images.prediccionTuristica.caption':
-      'Tourism demand forecasting with SARIMA',
-    'specialization.lines.images.prediccionMacro.caption': 'Macroeconomic model forecasting',
-    'specialization.lines.images.cointegracionVecm.caption':
-      'VECM cointegration models (vector error correction)',
-    'specialization.lines.images.comparativaPredictiva.caption':
-      'Comparison of predictive models',
-    'specialization.lines.images.ljungboxHoltwinters.caption':
-      'Residual correlation analysis in time series',
-    'specialization.lines.images.juegoBayesiano.caption':
-      'Game theory applied to financial markets',
-    'specialization.lines.images.abmSimulacion.caption':
-      'Simulation of emergent endogenous patterns',
-    'specialization.lines.images.sqlBeauty.caption':
-      'SQL Server queries with CTEs and aggregate functions',
+    'specialization.lines.trading.name': 'Algorithmic trading',
+    'specialization.lines.item1.title': 'Macroeconomic Modeling & Time Series',
+    'specialization.lines.item1.body':
+      'ARIMA, VAR, and cointegration models applied to forecasting and economic trend analysis.',
+    'specialization.lines.item2.title': 'Advanced Microeconometrics & Causal Inference',
+    'specialization.lines.item2.body':
+      'Public policy evaluation using logit/probit models, panel data, and difference-in-differences techniques.',
+    'specialization.lines.item3.title': 'Functional Data Science & Business Intelligence',
+    'specialization.lines.item3.body':
+      'Development of automated ETL pipelines in Python/R, star schema data modeling, and executive dashboards.',
+ 
+    'specialization.lines.images.title': 'Visual Evidence of Technical Process',
+    'specialization.lines.images.curvasTransicion.caption': 'Transition curves of the convergence model',
+    'specialization.lines.images.mapaClubes.caption': 'Animated map of convergence clubs',
+    'specialization.lines.images.mlCluster.caption': 'Clustering-based segmentation',
+    'specialization.lines.images.mlDecisionTree.caption': 'Decision tree applied to classification',
+    'specialization.lines.images.prediccionTuristica.caption': 'Macroeconomic variable forecasting',
+    'specialization.lines.images.prediccionMacro.caption': 'Macroeconomic forecasting model',
+    'specialization.lines.images.cointegracionVecm.caption': 'Cointegration model (VECM)',
+    'specialization.lines.images.comparativaPredictiva.caption': 'Comparison of predictive models',
+    'specialization.lines.images.ljungboxHoltwinters.caption': 'Ljung-Box test and Holt-Winters model',
+    'specialization.lines.images.juegoBayesiano.caption': 'Bayesian game simulation',
+    'specialization.lines.images.abmSimulacion.caption': 'Agent-based simulation (ABM)',
+    'specialization.lines.images.sqlBeauty.caption': 'Sample SQL query',
+    'specialization.lines.images.rStudio.caption':
+      'RStudio environment: microeconomic data cleaning and wrangling scripts',
+    'specialization.lines.images.powerBi.caption':
+      'Advanced DAX expressions and aggregate functions',
     'specialization.lines.images.modeloEstrella.caption': 'Star schema data model in Power BI',
     'specialization.lines.images.botDevelopment.caption': 'Trading bot automation',
     'specialization.lines.images.botMt5.caption':
       'Conditional probability models applied to Forex',
     'specialization.lines.images.lassoCv.caption':
       'Feature selection with Lasso regularization',
-
+ 
     'specialization.tech.title': 'Technologies',
     'specialization.tech.body': 'Content pending (Phase 3).',
-
+ 
     'specialization.tech.items.python.name': 'Python',
     'specialization.tech.items.r.name': 'R',
     'specialization.tech.items.sqlserver.name': 'SQL Server',
@@ -178,18 +181,18 @@ export const ui = {
     'specialization.tech.items.github.name': 'Git / GitHub',
     'specialization.tech.items.sap.name': 'SAP S/4HANA',
     'specialization.tech.items.genai.name': 'Generative AI (LLMs)',
-
+ 
     'projects.title': 'Projects',
     'projects.intro': 'Case selection currently being gathered (Phase 4).',
     'projects.featured.label': 'Featured project',
     'projects.featured.title': 'Agent-based simulator',
     'projects.featured.body': 'Full case write-up pending.',
-
+ 
     'contact.title': 'Contact',
     'contact.intro': 'Content pending (Phase 5).',
-
+ 
     'more.title': 'More about me',
     'more.name': 'Francisco Vicente Lasa',
-    'more.body': 'Content pending (Phase 3).',
+    'more.body': 'Provisional content about me.',
   },
-} as const;
+ };
