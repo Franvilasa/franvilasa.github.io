@@ -17,6 +17,11 @@
       'Consultoría cuantitativa, inteligencia empresarial y estrategia. Innovación y soluciones metodológicas para economía aplicada.',
     'home.about.title': 'Más',
     'home.about.body': 'Un poco más sobre mí, mi formación y cómo trabajo.',
+
+    'home.essay.p1':
+      'Econometría, estadística, inferencia, predicción, series temporales, computación, redes neuronales, algebra matricial…Puede que no sea suficiente para explicar las relaciones causales entre todos los fenómenos que observamos, pero desde luego son técnicas necesarias para informar sobre ellos.',
+    'home.essay.p2':
+      'Y luego está la realidad de la vida, con sus trayectorias impredecibles, con su devenir aleatorio puro encerrado en el término ε, el error, el choque aleatorio, el orden lejos del equilibrio, el caos creador y fecundo…',
  
     'specialization.title': 'Especialización',
     'specialization.education.title': 'Formación',
@@ -113,6 +118,12 @@
       'Quantitative consulting, business intelligence, and strategy. Innovation and methodological solutions for applied economics.',
     'home.about.title': 'More',
     'home.about.body': 'A bit more about me, my background, and how I work.',
+
+    // BORRADOR — pendiente de traducción real, no es literal del ES.
+    'home.essay.p1':
+      'Econometrics, statistics, inference, forecasting, time series, computation, neural networks, matrix algebra… That may not be enough to explain the causal relationships behind everything we observe, but it is certainly necessary to inform us about them.',
+    'home.essay.p2':
+      'And then there is the reality of life, with its unpredictable paths, its pure randomness locked inside the term ε, the error, the random shock, the order far from equilibrium, the creative and fertile chaos…',
  
     'specialization.title': 'Specialization',
     'specialization.education.title': 'Education',
