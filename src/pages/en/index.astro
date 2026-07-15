@@ -16,23 +16,43 @@ const t = useTranslations(lang);
 
   <section class="hero-subtitle-section">
     <p class="hero__subtitle">{t('home.hero.subtitle')}</p>
+    <hr class="section-divider" />
+  </section>
+
+  <section class="essay">
+    <p>{t('home.essay.p1')}</p>
+    <p>{t('home.essay.p2')}</p>
   </section>
 
   <section class="about">
-    <a href="/en/more" class="about__link">
+    <a href="/more" class="about__link">
       <h2>{t('home.about.title')}</h2>
-      <p>{t('home.about.body')}</p>
     </a>
   </section>
 
-  <nav class="quick-links" aria-label="Sections">
-    <a href="/en/specialization">{t('nav.specialization')}</a>
-    <a href="/en/projects">{t('nav.projects')}</a>
-    <a href="/en/contact">{t('nav.contact')}</a>
+  <section class="photo-strip">
+    <div class="photo-strip__placeholder">
+      <img
+        src="/images/home/apuntes-01.jpg"
+        alt="Apuntes manuscritos de econometría"
+        class="photo-strip__img"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <span class="photo-strip__fallback" style="display:none;">
+        no se encontró /images/home/apuntes-01.jpg — comprueba carpeta y nombre
+      </span>
+    </div>
+  </section>
+
+  <nav class="quick-links" aria-label="Secciones">
+    <a href="/specialization">{t('nav.specialization')}</a>
+    <a href="/projects">{t('nav.projects')}</a>
+    <a href="/contact">{t('nav.contact')}</a>
   </nav>
 </BaseLayout>
 
 <style>
+  /* Reduce el padding superior inicial excesivo para acercarlo al Navbar */
   .hero-title-section {
     padding-block: var(--space-6) var(--space-4);
   }
@@ -47,30 +67,120 @@ const t = useTranslations(lang);
     letter-spacing: -0.02em;
   }
 
+  /* Añade un espacio controlado debajo del GIF antes del subtítulo */
   .hero-subtitle-section {
-    padding-block: var(--space-8) var(--space-12);
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  /* Línea divisoria pegada justo debajo del subtítulo (elemento propio,
+     no depende del padding/margin de la sección para posicionarse) */
+  .section-divider {
+    border: 0;
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-4) 0 0 0;
+    width: 100%;
   }
 
   .hero__subtitle {
-    color: var(--color-ink-muted);
+    color: var(--color-text-muted);
     max-width: 70ch;
     font-size: var(--fs-lg);
     line-height: 1.4;
     margin: 0;
   }
 
+  /* Párrafo nuevo: entre el subtítulo y "Más" */
+  .essay {
+    padding-block: var(--space-6) var(--space-2);
+  }
+
+  .essay p {
+    color: var(--color-text);
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    margin: 0;
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .essay p + p {
+    margin-top: var(--space-4);
+  }
+
+  .essay em {
+    font-style: italic;
+  }
+
+  /* Franja decorativa de fotos: respeta el ancho normal del contenedor,
+     como el resto de módulos (ya no es full-bleed) */
+  .photo-strip {
+    height: 150px; /* ~3cm en pantalla real, ajustar con fotos reales */
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .photo-strip__placeholder {
+    height: 100%;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    /* Fundido suave en los bordes izquierdo y derecho (mismo recurso que el hero) */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 4%,
+      black 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 4%,
+      black 96%,
+      transparent 100%
+    );
+  }
+
+  .photo-strip__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Solo se muestra si la imagen de arriba falla al cargar (ver onerror inline) */
+  .photo-strip__fallback {
+    display: none;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--color-bg-alt),
+      var(--color-bg-alt) 10px,
+      var(--color-border) 10px,
+      var(--color-border) 11px
+    );
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm, 0.875rem);
+    text-align: center;
+    padding-inline: var(--space-4);
+  }
+
   .about {
-    padding-block: var(--space-12);
-    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-2);
   }
 
   .about__link {
-    display: block;
+    display: inline-block;
     text-decoration: none;
     color: inherit;
   }
 
   .about__link h2 {
+    margin: 0;
     transition: color var(--transition-base);
   }
 
@@ -79,14 +189,11 @@ const t = useTranslations(lang);
     color: var(--color-accent);
   }
 
-  .about__link p {
-    color: var(--color-ink-muted);
-  }
-
   .quick-links {
     display: flex;
+    justify-content: center;
     gap: var(--space-4);
-    padding-block: var(--space-6) var(--space-12);
+    padding-block: var(--space-4) var(--space-12);
   }
 
   .quick-links a {
@@ -94,9 +201,9 @@ const t = useTranslations(lang);
     padding: var(--space-3) var(--space-6);
     background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     text-decoration: none;
-    color: var(--color-ink);
+    color: var(--color-text);
     font-weight: 500;
     transition: all var(--transition-base);
   }

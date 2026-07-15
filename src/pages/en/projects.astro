@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/projects';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -10,11 +12,19 @@ const t = useTranslations(lang);
   <h1>{t('projects.title')}</h1>
   <p class="intro">{t('projects.intro')}</p>
 
-  <article class="featured">
-    <span class="featured__label">{t('projects.featured.label')}</span>
-    <h2>{t('projects.featured.title')}</h2>
-    <p>{t('projects.featured.body')}</p>
-  </article>
+  <div class="project-list">
+    {projects.map((project) => (
+      <ProjectCard
+        title={t(project.titleKey)}
+        body={t(project.bodyKey)}
+        eyebrow={project.eyebrowKey ? t(project.eyebrowKey) : undefined}
+        image={project.image}
+        imageAlt={t(project.titleKey)}
+        cta={project.cta ? { label: t(project.cta.labelKey), url: project.cta.url } : undefined}
+        viewerUrl={project.viewer?.type === 'iframe' ? project.viewer.url : undefined}
+      />
+    ))}
+  </div>
 </BaseLayout>
 
 <style>
@@ -27,17 +37,10 @@ const t = useTranslations(lang);
     padding-bottom: var(--space-8);
   }
 
-  .featured {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-8);
-    background: var(--color-bg-alt);
-  }
-
-  .featured__label {
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-accent);
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-bottom: var(--space-12);
   }
 </style>

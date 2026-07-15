@@ -23,7 +23,7 @@ const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.pro
   <div class="project-card__text">
     {eyebrow && <span class="project-card__eyebrow">{eyebrow}</span>}
     <h2 class="project-card__title">{title}</h2>
-    <p class="project-card__body">{body}</p>
+    <p class="project-card__body" style="white-space: pre-line;">{body}</p>
 
     {cta && (
       <a class="project-card__cta" href={cta.url} target="_blank" rel="noopener noreferrer">

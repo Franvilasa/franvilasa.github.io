@@ -95,7 +95,7 @@
     'specialization.tech.items.genai.name': 'IA Generativa (LLMs)',
  
     'projects.title': 'Proyectos',
-    'projects.intro': 'Selección de casos en proceso de recopilación (Fase 4).',
+    'projects.intro': 'A continuación se muestran fragmentos de trabajos realizados en ámbitos académicos y de consultoría:',
 
     // Claves por proyecto — namespace 'projects.items.{id}.*', {id}
     // coincide con el id en src/data/projects.ts. Sustituye a las
@@ -103,7 +103,7 @@
     // 'projects.items.simulador-abm.eyebrow': 'Proyecto destacado',
     'projects.items.simulador-abm.title': 'Simulador Basado en Agentes',
     'projects.items.simulador-abm.body':
-      'Prototipo funcional de un modelo basado en agentes para estudiar la emergencia de patrones reconocibles (Wyckoff) en los mercados financieros.',
+      'Prototipo funcional de un modelo basado en agentes para estudiar la emergencia de patrones reconocibles (Wyckoff) en los mercados financieros. ADVERTENCIA: este es uno de los proyectos más ambiciosos del portafolio que sigue en desarrollo. La primera simulación tras un periodo inactivo puede demorarse unos segundos debido al arranque en Render (efecto cold start), pero una vez cargado funciona con fluidez.',
     'projects.items.simulador-abm.cta': 'Ver simulador en vivo →',
     // proyecto clubes
     'projects.items.convergencia-causalidad.title':
@@ -218,11 +218,11 @@
     'specialization.tech.items.genai.name': 'Generative AI (LLMs)',
  
     'projects.title': 'Projects',
-    'projects.intro': 'Case selection currently being gathered (Phase 4).',
+    'projects.intro': 'Below are excerpts of work carried out in academic and consulting settings:',
 
     // 'projects.items.simulador-abm.eyebrow': 'Featured project',
     'projects.items.simulador-abm.title': 'Agent-based simulator',
-    'projects.items.simulador-abm.body': 'Functional prototype of an agent-based model to study emerging recognizable patterns (Wyckoff) in financial markets.',
+    'projects.items.simulador-abm.body': 'Functional prototype of an agent-based model to study emerging recognizable patterns (Wyckoff) in financial markets.\nWARNING: this is one of the most ambitious projects in the portfolio and is still under development. The first simulation after an idle period may take a few seconds due to Render\'s cold start, but once loaded it runs smoothly.',
     'projects.items.simulador-abm.cta': 'View live simulator →',
     // Proyecto Clubes
     'projects.items.convergencia-causalidad.title': 'Convergence of per capita income and causality of economic policies',

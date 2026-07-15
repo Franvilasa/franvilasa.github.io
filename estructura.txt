@@ -29,7 +29,12 @@ public\avatar-placeholder.png
 public\favicon.ico
 public\favicon.svg
 public\docs\projects
+public\docs\projects\arima-vs-vecm
 public\docs\projects\convergencia-causalidad
+public\docs\projects\demandas-espanolas
+public\docs\projects\inteligencia-negocio
+public\docs\projects\llegadas-turisticas
+public\docs\projects\trading-bot
 public\hero\hero_combinado_ganador.gif
 public\images\home
 public\images\projects
