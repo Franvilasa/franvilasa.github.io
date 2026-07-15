@@ -96,10 +96,20 @@
  
     'projects.title': 'Proyectos',
     'projects.intro': 'Selección de casos en proceso de recopilación (Fase 4).',
-    'projects.featured.label': 'Proyecto destacado',
-    'projects.featured.title': 'Simulador basado en agentes',
-    'projects.featured.body': 'Documentación completa del caso en desarrollo.',
+
+    // Claves por proyecto — namespace 'projects.items.{id}.*', {id}
+    // coincide con el id en src/data/projects.ts. Sustituye a las
+    // antiguas 'projects.featured.*' (borradas, ya no se usan).
+    'projects.items.simulador-abm.eyebrow': 'Proyecto destacado',
+    'projects.items.simulador-abm.title': 'Simulador basado en agentes',
+    'projects.items.simulador-abm.body':
+      'Documentación completa del caso en desarrollo.',
+    'projects.items.simulador-abm.cta': 'Ver simulador en vivo →',
  
+    'convergencia-causalidad': {
+      title: 'Convergencia de la renta per cápita y causalidad de las políticas económicas',
+      body: 'Análisis de la convergencia de la renta per cápita en países globales mediante un enfoque en dos capas: identificación de clubes (Phillips&Sul) y evaluación causal con modelo GMM (Arellano-Bond). Resultados: cuatro dinámicas diferenciadas y evidencia sobre políticas económicas efectivas según contexto.',
+    },
     'contact.title': 'Contacto',
     'contact.intro': 'Contenido pendiente (Fase 5).',
  
@@ -195,9 +205,11 @@
  
     'projects.title': 'Projects',
     'projects.intro': 'Case selection currently being gathered (Phase 4).',
-    'projects.featured.label': 'Featured project',
-    'projects.featured.title': 'Agent-based simulator',
-    'projects.featured.body': 'Full case write-up pending.',
+
+    'projects.items.simulador-abm.eyebrow': 'Featured project',
+    'projects.items.simulador-abm.title': 'Agent-based simulator',
+    'projects.items.simulador-abm.body': 'Full case write-up pending.',
+    'projects.items.simulador-abm.cta': 'View live simulator →',
  
     'contact.title': 'Contact',
     'contact.intro': 'Content pending (Phase 5).',

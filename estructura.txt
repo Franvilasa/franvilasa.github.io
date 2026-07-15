@@ -20,11 +20,16 @@ tsconfig.json
 .github\workflows\deploy.yml
 .vscode\extensions.json
 .vscode\launch.json
+public\hero
+public\images
 public\lineas-trabajo
 public\logos
 public\avatar-placeholder.png
 public\favicon.ico
 public\favicon.svg
+public\hero\hero_combinado_ganador.gif
+public\images\home
+public\images\home\apuntes-01.jpg
 public\lineas-trabajo\curvas_transicion.gif
 public\lineas-trabajo\dl-01-arquitectura.PNG
 public\lineas-trabajo\dl-04-comparativa-predictiva.PNG
@@ -43,8 +48,6 @@ public\lineas-trabajo\predicciones_macro.PNG
 public\lineas-trabajo\SQL_beauty.PNG
 public\lineas-trabajo\trading-01-bot-mt5.PNG
 public\lineas-trabajo\trading-05-scroll-codigo.mp4
-public\logos\descargar_icons.py
-public\logos\descargar_tabler_icons.py
 public\logos\ehu.svg
 public\logos\excel.svg
 public\logos\github.svg
@@ -62,7 +65,9 @@ public\logos\r-lang.svg
 public\logos\sap.svg
 public\logos\sqlserver.svg
 public\logos\uned.jpg
+public\logos\uned.svg
 public\logos\unir.png
+public\logos\unir.svg
 src\components
 src\data
 src\i18n
