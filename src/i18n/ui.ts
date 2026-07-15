@@ -100,22 +100,36 @@
     // Claves por proyecto — namespace 'projects.items.{id}.*', {id}
     // coincide con el id en src/data/projects.ts. Sustituye a las
     // antiguas 'projects.featured.*' (borradas, ya no se usan).
-    'projects.items.simulador-abm.eyebrow': 'Proyecto destacado',
-    'projects.items.simulador-abm.title': 'Simulador basado en agentes',
+    // 'projects.items.simulador-abm.eyebrow': 'Proyecto destacado',
+    'projects.items.simulador-abm.title': 'Simulador Basado en Agentes',
     'projects.items.simulador-abm.body':
-      'Documentación completa del caso en desarrollo.',
+      'Prototipo funcional de un modelo basado en agentes para estudiar la emergencia de patrones reconocibles (Wyckoff) en los mercados financieros.',
     'projects.items.simulador-abm.cta': 'Ver simulador en vivo →',
- 
-    'convergencia-causalidad': {
-      title: 'Convergencia de la renta per cápita y causalidad de las políticas económicas',
-      body: 'Análisis de la convergencia de la renta per cápita en países globales mediante un enfoque en dos capas: identificación de clubes (Phillips&Sul) y evaluación causal con modelo GMM (Arellano-Bond). Resultados: cuatro dinámicas diferenciadas y evidencia sobre políticas económicas efectivas según contexto.',
-    },
+    // proyecto clubes
+    'projects.items.convergencia-causalidad.title':
+      'Convergencia de la renta per cápita y causalidad de las políticas económicas',
+    'projects.items.convergencia-causalidad.body':
+      'Análisis de la convergencia de la renta per cápita en países globales mediante un enfoque en dos capas: identificación de clubes (Phillips&Sul) y evaluación causal con modelo GMM (Arellano-Bond). Resultados: cuatro dinámicas diferenciadas y evidencia sobre políticas económicas efectivas según contexto.',
+        'projects.items.inteligencia-negocio.title': 'Inteligencia de negocio basada en análisis avanzado de datos comerciales',
+    // proyecto Altadis
+      'projects.items.inteligencia-negocio.body': 'Consultoría para Altadis enfocada en transformar datos comerciales en decisiones estratégicas. Metodología CRISP-DM con análisis geográfico, clustering, series temporales y dashboard interactivo. Resultados: factores clave de ventas como turismo, estacionalidad y localización geográfica.',
     'contact.title': 'Contacto',
     'contact.intro': 'Contenido pendiente (Fase 5).',
- 
+    // proyecto Tactio
+      'projects.items.demandas-espanolas.title': 'Estudio sobre la situación de las PYMES españolas',
+    'projects.items.demandas-espanolas.body': 'Investigación para la consultora TACTIO en base al procesamiento de encuestas a PYMES españolas y análisis de las tendencias actuales.',
     'more.title': 'Más sobre mí',
     'more.name': 'Francisco Vicente Lasa',
     'more.body': 'Contenido provisional sobre mí.',
+    // proyecto trading-bot
+      'projects.items.trading-bot.title': 'Modelización predictiva del EURUSD y machine learning',
+    'projects.items.trading-bot.body': 'Aproximación al trading algorítmico con Python mediante métodos estadísticos y de aprendizaje automático.',
+    // proyecto cointegracion
+        'projects.items.arima-vs-vecm.title': 'Predicción ARIMA vs. Cointegración VECM',
+    'projects.items.arima-vs-vecm.body': 'Comparativa entre modelos autoregresivos de predicción en economía sobre series de PIB y modelos de corrección de errores con diferentes especificaciones y tratamientos del shock COVID-19.',
+    // proyecto turismo
+        'projects.items.llegadas-turisticas.title': 'Análisis del ciclo de llegadas turísticas a España',
+    'projects.items.llegadas-turisticas.body': 'Estudio sobre ciclo del mercado turístico español y estimaciones predictivas con diferentes técnicas, documento de trabajo en Quarto.',
   },
   en: {
     'nav.home': 'Home',
@@ -206,11 +220,28 @@
     'projects.title': 'Projects',
     'projects.intro': 'Case selection currently being gathered (Phase 4).',
 
-    'projects.items.simulador-abm.eyebrow': 'Featured project',
+    // 'projects.items.simulador-abm.eyebrow': 'Featured project',
     'projects.items.simulador-abm.title': 'Agent-based simulator',
-    'projects.items.simulador-abm.body': 'Full case write-up pending.',
+    'projects.items.simulador-abm.body': 'Functional prototype of an agent-based model to study emerging recognizable patterns (Wyckoff) in financial markets.',
     'projects.items.simulador-abm.cta': 'View live simulator →',
- 
+    // Proyecto Clubes
+    'projects.items.convergencia-causalidad.title': 'Convergence of per capita income and causality of economic policies',
+    'projects.items.convergencia-causalidad.body': 'Analysis of per capita income convergence in global countries using a two-layer approach: club identification (Phillips & Sul) and causal evaluation with GMM model (Arellano-Bond). Results: four differentiated dynamics and evidence on effective economic policies according to context.',
+    // proyecto Altadis
+    'projects.items.inteligencia-negocio.title': 'Business intelligence based on advanced commercial data analysis',
+    'projects.items.inteligencia-negocio.body': 'Consulting for Altadis focused on transforming commercial data into strategic decisions. CRISP-DM methodology with geographic analysis, clustering, time series, and interactive dashboard. Results: key sales factors such as tourism, seasonality, and geographic location.',
+    // proyecto Tactio
+    'projects.items.demandas-espanolas.title': 'Study on Spanish demands and concerns',
+    'projects.items.demandas-espanolas.body': 'Research for the consultancy TACTIO based on processing surveys of Spanish SMEs and analysis of current trends.',
+    // proyecto trading-bot
+    'projects.items.trading-bot.title': 'Predictive modeling of EURUSD and machine learning',
+    'projects.items.trading-bot.body': 'Approach to algorithmic trading with Python using statistical and machine learning methods.',
+    // proyecto cointegracion
+        'projects.items.arima-vs-vecm.title': 'ARIMA vs. VECM Cointegration forecasting',
+    'projects.items.arima-vs-vecm.body': 'Comparison between autoregressive forecasting models in economics on GDP series and error correction models with different specifications and treatment of the COVID-19 shock.',
+    // proyecto turismo
+        'projects.items.llegadas-turisticas.title': 'Analysis of the tourism arrivals cycle in Spain',
+    'projects.items.llegadas-turisticas.body': 'Study on the Spanish tourism market cycle and predictive estimates with different techniques, working document in Quarto.',
     'contact.title': 'Contact',
     'contact.intro': 'Content pending (Phase 5).',
  

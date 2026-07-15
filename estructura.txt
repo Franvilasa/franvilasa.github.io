@@ -20,6 +20,7 @@ tsconfig.json
 .github\workflows\deploy.yml
 .vscode\extensions.json
 .vscode\launch.json
+public\docs
 public\hero
 public\images
 public\lineas-trabajo
@@ -27,9 +28,14 @@ public\logos
 public\avatar-placeholder.png
 public\favicon.ico
 public\favicon.svg
+public\docs\projects
+public\docs\projects\convergencia-causalidad
 public\hero\hero_combinado_ganador.gif
 public\images\home
+public\images\projects
 public\images\home\apuntes-01.jpg
+public\images\home\portada.jpg
+public\images\projects\simulador-abm
 public\lineas-trabajo\curvas_transicion.gif
 public\lineas-trabajo\dl-01-arquitectura.PNG
 public\lineas-trabajo\dl-04-comparativa-predictiva.PNG
@@ -77,7 +83,9 @@ src\styles
 src\components\Footer.astro
 src\components\HeroAnimation.astro
 src\components\Navbar.astro
+src\components\ProjectCard.astro
 src\data\education.ts
+src\data\projects.ts
 src\data\technologies.ts
 src\data\workLines.ts
 src\i18n\ui.ts

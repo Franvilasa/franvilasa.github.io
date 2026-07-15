@@ -33,7 +33,7 @@ export const projects: Project[] = [
     id: 'simulador-abm',
     titleKey: 'projects.items.simulador-abm.title',
     bodyKey: 'projects.items.simulador-abm.body',
-    eyebrowKey: 'projects.items.simulador-abm.eyebrow',
+    // eyebrowKey: 'projects.items.simulador-abm.eyebrow',
     image: '/images/projects/simulador-abm/portada.jpg',
     cta: {
       labelKey: 'projects.items.simulador-abm.cta',
@@ -54,5 +54,55 @@ export const projects: Project[] = [
       url: '/docs/projects/convergencia-causalidad/convergencia-causalidad.pdf',
     },
     pdfUrl: '/docs/projects/convergencia-causalidad/convergencia-causalidad.pdf',
+  },
+  {
+    id: 'inteligencia-negocio',
+    titleKey: 'projects.items.inteligencia-negocio.title',
+    bodyKey: 'projects.items.inteligencia-negocio.body',
+    viewer: {
+      type: 'iframe',
+      url: '/docs/projects/inteligencia-negocio/consultoria_bi_Altadis.pdf',
+    },
+    pdfUrl: '/docs/projects/inteligencia-negocio/consultoria_bi_Altadis.pdf',
+  },
+  {
+    id: 'demandas-espanolas',
+    titleKey: 'projects.items.demandas-espanolas.title',
+    bodyKey: 'projects.items.demandas-espanolas.body',
+    viewer: {
+      type: 'iframe',
+      url: '/docs/projects/demandas-espanolas/TACTIOMETRO2025.pdf',
+    },
+    pdfUrl: '/docs/projects/demandas-espanolas/TACTIOMETRO2025.pdf',
+  },
+  {
+    id: 'trading-bot',
+    titleKey: 'projects.items.trading-bot.title',
+    bodyKey: 'projects.items.trading-bot.body',
+    viewer: {
+      type: 'iframe',
+      url: '/docs/projects/trading-bot/trading_bot.pdf',
+    },
+    pdfUrl: '/docs/projects/trading-bot/trading_bot.pdf',
+  },
+  {
+    id: 'arima-vs-vecm',
+    titleKey: 'projects.items.arima-vs-vecm.title',
+    bodyKey: 'projects.items.arima-vs-vecm.body',
+    viewer: {
+      type: 'iframe',
+      url: '/docs/projects/arima-vs-vecm/ARIMA_vs_VECM.pdf',
+    },
+    pdfUrl: '/docs/projects/arima-vs-vecm/ARIMA_vs_VECM.pdf',
+  },
+  {
+    id: 'llegadas-turisticas',
+    titleKey: 'projects.items.llegadas-turisticas.title',
+    bodyKey: 'projects.items.llegadas-turisticas.body',
+    viewer: {
+      type: 'iframe',
+      url: '/docs/projects/llegadas-turisticas/quarto_estudio_llegadas_turisticas.pdf',
+    },
+    pdfUrl: '/docs/projects/llegadas-turisticas/quarto_estudio_llegadas_turisticas.pdf',
   },
 ];
