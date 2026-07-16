@@ -5,8 +5,22 @@
 //
 // Recibe strings ya traducidos (no claves ni la función t()), para que
 // el mismo componente sirva igual en ES y en EN.
+//
+// Modos de imagen/visor (mutuamente excluyentes, según lo que reciba):
+//   1. viewerUrl solo         → iframe embebido (documentos PDF).
+//   2. cta solo, sin gallery  → imagen clicable que navega a cta.url
+//                                (ej. simulador-abm).
+//   3. galleryUrls presente   → imagen clicable que ABRE UN MODAL con
+//                                la portada + galleryUrls en grid, sin
+//                                salir del sitio. El botón cta (si
+//                                existe) sigue funcionando aparte, como
+//                                link directo — son dos acciones
+//                                distintas a propósito (trading-cuantitativo:
+//                                clic en imagen = ver detalle in-site,
+//                                botón = ir a Darwinex).
 
 interface Props {
+  id?: string; // usado para el id único del <dialog>; recomendado pasar project.id
   title: string;
   body: string;
   eyebrow?: string;
@@ -14,9 +28,28 @@ interface Props {
   imageAlt?: string;
   cta?: { label: string; url: string };
   viewerUrl?: string;
+  galleryUrls?: string[]; // NUEVO — activa el modo 'gallery'
 }
 
-const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.props;
+const {
+  id,
+  title,
+  body,
+  eyebrow,
+  image,
+  imageAlt = '',
+  cta,
+  viewerUrl,
+  galleryUrls,
+} = Astro.props;
+
+// id estable para el <dialog>: usa el prop id si viene, si no lo deriva
+// del título (fallback razonable para no romper cards que no lo pasen).
+const dialogId = `gallery-${id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+const hasGallery = Boolean(galleryUrls && galleryUrls.length > 0);
+// La portada entra también dentro del modal, primera en el grid.
+const galleryImages = hasGallery ? [image, ...(galleryUrls as string[])] : [];
 ---
 
 <article class="project-card">
@@ -34,7 +67,21 @@ const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.pro
 
   {image && (
     <div class="project-card__media">
-      {cta ? (
+      {hasGallery ? (
+        <button
+          type="button"
+          class="project-card__media-trigger"
+          aria-label={`${title} — ver imágenes`}
+          onclick={`document.getElementById('${dialogId}')?.showModal()`}
+        >
+          <img
+            src={image}
+            alt={imageAlt}
+            loading="lazy"
+            onerror="this.style.display='none'; this.closest('.project-card__media').querySelector('.project-card__media-fallback').style.display='flex';"
+          />
+        </button>
+      ) : cta ? (
         <a href={cta.url} target="_blank" rel="noopener noreferrer" aria-label={cta.label}>
           <img
             src={image}
@@ -64,6 +111,27 @@ const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.pro
   )}
 
   </article>
+
+{hasGallery && (
+  <dialog id={dialogId} class="project-card__gallery-modal" onclick="if(event.target===this)this.close()">
+    <div class="project-card__gallery-inner">
+      <button
+        type="button"
+        class="project-card__gallery-close"
+        aria-label="Cerrar"
+        onclick="this.closest('dialog').close()"
+      >
+        ✕
+      </button>
+      <h3 class="project-card__gallery-title">{title}</h3>
+      <div class="project-card__gallery-grid">
+        {galleryImages.map((src) => (
+          <img src={src} alt={imageAlt || title} loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </dialog>
+)}
 
 <style>
   /* Layout de dos columnas: texto a la izquierda, imagen/visor a la
@@ -117,6 +185,16 @@ const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.pro
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: pointer;
+  }
+
+  .project-card__media-trigger {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
   }
 
@@ -185,6 +263,69 @@ const { title, body, eyebrow, image, imageAlt = '', cta, viewerUrl } = Astro.pro
 
   @media (max-width: 640px) {
     .project-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --- Modal de galería (NUEVO) --- */
+  .project-card__gallery-modal {
+    border: none;
+    border-radius: var(--radius);
+    padding: 0;
+    background: var(--color-bg-alt);
+    max-width: min(90vw, 900px);
+    max-height: 85vh;
+    overflow: auto;
+  }
+
+  .project-card__gallery-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .project-card__gallery-inner {
+    position: relative;
+    padding: var(--space-8);
+  }
+
+  .project-card__gallery-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    border: none;
+    background: var(--color-bg);
+    color: var(--color-text);
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .project-card__gallery-close:hover {
+    opacity: 0.8;
+  }
+
+  .project-card__gallery-title {
+    margin: 0 0 var(--space-6) 0;
+    padding-right: var(--space-8);
+  }
+
+  .project-card__gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .project-card__gallery-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .project-card__gallery-grid {
       grid-template-columns: 1fr;
     }
   }

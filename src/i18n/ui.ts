@@ -105,7 +105,12 @@
     'projects.items.simulador-abm.body':
       'Prototipo funcional de un modelo basado en agentes para estudiar la emergencia de patrones reconocibles (Wyckoff) en los mercados financieros. ADVERTENCIA: este es uno de los proyectos más ambiciosos del portafolio que sigue en desarrollo. La primera simulación tras un periodo inactivo puede demorarse unos segundos debido al arranque en Render (efecto cold start), pero una vez cargado funciona con fluidez.',
     'projects.items.simulador-abm.cta': 'Ver simulador en vivo →',
-    // proyecto clubes
+    // Proyecto trading algoritmico
+    'projects.items.trading-cuantitativo.title': 'Análisis cuantitativo y trading algorítmico',
+   'projects.items.trading-cuantitativo.body': 'Desarrollo de estrategias de análisis y operativa en mercados financieros (CFD sobre Forex), aplicando una combinación de fuentes de datos, aprendizaje automático y probabilidades condicionadas. Cuenta auditada en DarwinexZero (ticker JTBB).',
+   'projects.items.trading-cuantitativo.cta': 'Ver track record', // o el texto que uses en el resto de botones
+      
+      // proyecto clubes
     'projects.items.convergencia-causalidad.title':
       'Convergencia de la renta per cápita y causalidad de las políticas económicas',
     'projects.items.convergencia-causalidad.body':
@@ -224,6 +229,10 @@
     'projects.items.simulador-abm.title': 'Agent-based simulator',
     'projects.items.simulador-abm.body': 'Functional prototype of an agent-based model to study emerging recognizable patterns (Wyckoff) in financial markets.\nWARNING: this is one of the most ambitious projects in the portfolio and is still under development. The first simulation after an idle period may take a few seconds due to Render\'s cold start, but once loaded it runs smoothly.',
     'projects.items.simulador-abm.cta': 'View live simulator →',
+    // Proyecto trading-algoritmico
+    'projects.items.trading-cuantitativo.title': 'Quantitative analysis and algorithmic trading',
+    'projects.items.trading-cuantitativo.body': 'Development of analysis strategies and live trading in financial markets (CFDs on Forex), combining multiple data sources, machine learning, and conditional probability. Audited track record on DarwinexZero (ticker JTBB).',
+    'projects.items.trading-cuantitativo.cta': 'View track record',
     // Proyecto Clubes
     'projects.items.convergencia-causalidad.title': 'Convergence of per capita income and causality of economic policies',
     'projects.items.convergencia-causalidad.body': 'Analysis of per capita income convergence in global countries using a two-layer approach: club identification (Phillips & Sul) and causal evaluation with GMM model (Arellano-Bond). Results: four differentiated dynamics and evidence on effective economic policies according to context.',

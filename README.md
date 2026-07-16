@@ -1,12 +1,8 @@
-# Portafolio — Fran Vila
+# Portafolio — Francisco Vicente Lasa
 
 Sitio construido con [Astro](https://astro.build), con soporte bilingüe (ES por
 defecto en `/`, EN en `/en/`) y un sistema de tokens de diseño centralizado en
 `src/styles/tokens.css`.
-
-> Estado actual: **Fase 1 — esqueleto técnico**. Estructura y arquitectura
-> validadas; el contenido real (textos, proyectos, identidad visual) se añade
-> en fases siguientes según `spec.md`.
 
 ## Estructura
 

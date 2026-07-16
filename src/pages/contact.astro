@@ -1,40 +1,108 @@
 ---
+// Importamos el diseño base de la web
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Cargamos la ayuda para detectar el idioma (Español / Inglés)
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t('contact.title')}>
-  <h1>{t('contact.title')}</h1>
-  <p>{t('contact.intro')}</p>
+<BaseLayout title={t('nav.contact')}>
+  <section class="contact-header">
+    <h1>{t('nav.contact')}</h1>
+    <p class="contact-intro">
+      ¿Tienes un problema de datos complejo, una pregunta de investigación o un proyecto en mente? Hablemos.
+    </p>
+  </section>
 
-  <ul class="links">
-    <li><a href="mailto:tu-email@ejemplo.com">Email</a></li>
-    <li><a href="https://linkedin.com/in/tu-perfil">LinkedIn</a></li>
-    <li><a href="https://github.com/Franvilasa">GitHub</a></li>
-  </ul>
+  <nav class="contact-buttons" aria-label="Enlaces de contacto">
+    
+    <a href="mailto:tu-email@ejemplo.com" class="contact-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+      Email
+    </a>
+
+    <a href="https://linkedin.com/in/franvilasa" target="_blank" rel="noopener noreferrer" class="contact-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect width="4" height="12" x="2" y="9"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+      LinkedIn
+    </a>
+
+    <a href="https://github.com/Franvilasa" target="_blank" rel="noopener noreferrer" class="contact-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+      </svg>
+      GitHub
+    </a>
+
+  </nav>
 </BaseLayout>
 
 <style>
-  h1 {
-    padding-block: var(--space-12) var(--space-2);
+  /* Reduce el espacio superior y alinea el texto al estilo del Home */
+  .contact-header {
+    padding-block: var(--space-12) var(--space-4);
   }
 
-  .links {
-    list-style: none;
-    padding: 0;
+  .contact-header h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl); 
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 var(--space-4) 0;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-intro {
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    font-size: var(--fs-lg);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Contenedor idéntico al .quick-links del Home */
+  .contact-buttons {
     display: flex;
+    flex-wrap: wrap; /* Permite que colapsen en móviles si no caben */
     gap: var(--space-4);
-    padding-block: var(--space-6);
+    padding-block: var(--space-8) var(--space-12);
   }
 
-  .links a {
-    text-decoration: none;
+  /* Botón idéntico a los enlaces del Home con soporte para icono alineado */
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2); /* Pequeño espacio entre el SVG y el texto */
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    padding: var(--space-2) var(--space-4);
-    font-size: var(--fs-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    transition: all var(--transition-base);
+  }
+
+  /* Efecto hover/foco idéntico al del Home */
+  .contact-btn:hover,
+  .contact-btn:focus {
+    background-color: var(--color-accent);
+    color: var(--color-bg-alt);
+    border-color: var(--color-accent);
+  }
+
+  /* Asegura que los iconos hereden el color del texto y mantengan proporción */
+  .btn-icon {
+    flex-shrink: 0;
+    stroke: currentColor;
   }
 </style>

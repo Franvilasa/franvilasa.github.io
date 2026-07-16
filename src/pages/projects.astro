@@ -15,6 +15,7 @@ const t = useTranslations(lang);
   <div class="project-list">
     {projects.map((project) => (
       <ProjectCard
+        id={project.id}
         title={t(project.titleKey)}
         body={t(project.bodyKey)}
         eyebrow={project.eyebrowKey ? t(project.eyebrowKey) : undefined}
@@ -22,6 +23,7 @@ const t = useTranslations(lang);
         imageAlt={t(project.titleKey)}
         cta={project.cta ? { label: t(project.cta.labelKey), url: project.cta.url } : undefined}
         viewerUrl={project.viewer?.type === 'iframe' ? project.viewer.url : undefined}
+        galleryUrls={project.viewer?.type === 'gallery' ? project.viewer.urls : undefined}
       />
     ))}
   </div>
