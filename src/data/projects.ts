@@ -81,7 +81,7 @@ export const projects: Project[] = [
       // Sin los utm_ individuales de cada widget (ya no hay clic por
       // imagen). Si se quiere atribución propia, añadir aquí algo como
       // ?utm_source=portfolio&utm_medium=referral.
-      url: 'https://www.darwinex.com/invest/JTBB',
+      url: 'https://www.darwinexzero.com/es/darwin/JTBB/performance',
     },
   },
   {
