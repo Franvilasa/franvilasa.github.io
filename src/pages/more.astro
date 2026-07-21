@@ -6,23 +6,22 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 // Texto real, columna técnica/cuantitativa — dividido en párrafos.
-// TODO: cuando exista src/i18n/ui.ts con clave 'more.tecnico', mover aquí
-// vía t('more.tecnico') en vez de dejarlo hardcodeado en el componente.
+// Vive en ui.ts (claves 'more.tecnico.p1'..'p5'), traducido ES/EN.
 const parrafosTecnico = [
-  'Mi trayectoria profesional se construye en la intersección entre la economía aplicada, la investigación, la analítica de datos y el desarrollo de soluciones técnicas orientadas a la toma de decisiones.',
-  'Parte de un interés temprano por comprender los determinantes del desarrollo económico y los procesos de creación de valor, no solo desde una perspectiva teórica, sino también desde la praxis y el contacto con realidades concretas, desde entornos rurales agrarios, pasando por los ecosistemas de innovación y evolucionando hacia un enfoque cada vez más cuantitativo, sistemático y reproducible del análisis económico.',
-  'Esta evolución responde a la constatación de que los grandes problemas económicos, como la persistencia de la pobreza y las divergencias en crecimiento entre países, no pueden abordarse únicamente desde posiciones dogmáticas, sino que requieren herramientas capaces de capturar dinámicas complejas, heterogeneidades y relaciones no lineales. En este contexto, la estadística, la econometría y la computación no son fines en sí mismos, sino instrumentos para formalizar preguntas, contrastar hipótesis y generar evidencia útil.',
-  'En un contexto donde la complejidad y la incertidumbre son ineludibles y crecientes, el objetivo no es tanto alcanzar verdades definitivas sino construir marcos analíticos y aportes concretos que permitan entender mejor los fenómenos económicos y orientar decisiones informadas.',
-  'En última instancia, la inquietud se articula en torno a la pregunta de qué mecanismos económicos parecen funcionar y cuáles no, en qué contextos y bajo qué condiciones. A partir de ahí, el desarrollo técnico y el análisis cuantitativo son medios necesarios, aunque quizá no suficientes, para aproximarse a esa respuesta.',
+  t('more.tecnico.p1'),
+  t('more.tecnico.p2'),
+  t('more.tecnico.p3'),
+  t('more.tecnico.p4'),
+  t('more.tecnico.p5'),
 ];
 
 // Texto real, columna reflexiva/vocacional — dividido en párrafos.
-// TODO: mover a t('more.reflexivo') cuando exista la clave en ui.ts.
+// Vive en ui.ts (claves 'more.reflexivo.p1'..'p4'), traducido ES/EN.
 const parrafosReflexivo = [
-  'Para muchos de nosotros, la vocación no brota sin más, se descubre haciendo, y en ese camino, hay etapas.',
-  'A veces, más que una carrera profesional, recorremos un viaje de búsqueda y conocimiento en el que no sólo se trata de encontrar respuestas, sino de hacerse las preguntas correctas, como buenos investigadores.',
-  'Descartar las quimeras, hacerse compatible con la realidad y no por eso dejar de maravillarse ante lo nuevo por descubrir.',
-  'Y es que, más que dominar una técnica u otra, el saber parece nacer de la curiosidad insaciable; más que acumular medallas o un repertorio tecnocientífico de fórmulas y códigos, es no dejar de andar, mirando y mirando.',
+  t('more.reflexivo.p1'),
+  t('more.reflexivo.p2'),
+  t('more.reflexivo.p3'),
+  t('more.reflexivo.p4'),
 ];
 ---
 

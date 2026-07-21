@@ -119,13 +119,34 @@
     // proyecto Altadis
       'projects.items.inteligencia-negocio.body': 'Consultoría para Altadis enfocada en transformar datos comerciales en decisiones estratégicas. Metodología CRISP-DM con análisis geográfico, clustering, series temporales y dashboard interactivo. Resultados: factores clave de ventas como turismo, estacionalidad y localización geográfica.',
     'contact.title': 'Contacto',
-    'contact.intro': 'Contenido pendiente (Fase 5).',
+    'contact.intro': '¿Tienes un problema de datos complejo, una pregunta de investigación o un proyecto en mente? Hablemos.',
     // proyecto Tactio
       'projects.items.demandas-espanolas.title': 'Estudio sobre la situación de las PYMES españolas',
     'projects.items.demandas-espanolas.body': 'Investigación para la consultora TACTIO en base al procesamiento de encuestas a PYMES españolas y análisis de las tendencias actuales.',
     'more.title': 'Más sobre mí',
     'more.name': 'Francisco Vicente Lasa',
     'more.body': 'Contenido provisional sobre mí.',
+    // Columna técnica/cuantitativa de la página "Más" — movido desde
+    // more.astro (estaba hardcodeado, no pasaba por t()).
+    'more.tecnico.p1':
+      'Mi trayectoria profesional se construye en la intersección entre la economía aplicada, la investigación, la analítica de datos y el desarrollo de soluciones técnicas orientadas a la toma de decisiones.',
+    'more.tecnico.p2':
+      'Parte de un interés temprano por comprender los determinantes del desarrollo económico y los procesos de creación de valor, no solo desde una perspectiva teórica, sino también desde la praxis y el contacto con realidades concretas, desde entornos rurales agrarios, pasando por los ecosistemas de innovación y evolucionando hacia un enfoque cada vez más cuantitativo, sistemático y reproducible del análisis económico.',
+    'more.tecnico.p3':
+      'Esta evolución responde a la constatación de que los grandes problemas económicos, como la persistencia de la pobreza y las divergencias en crecimiento entre países, no pueden abordarse únicamente desde posiciones dogmáticas, sino que requieren herramientas capaces de capturar dinámicas complejas, heterogeneidades y relaciones no lineales. En este contexto, la estadística, la econometría y la computación no son fines en sí mismos, sino instrumentos para formalizar preguntas, contrastar hipótesis y generar evidencia útil.',
+    'more.tecnico.p4':
+      'En un contexto donde la complejidad y la incertidumbre son ineludibles y crecientes, el objetivo no es tanto alcanzar verdades definitivas sino construir marcos analíticos y aportes concretos que permitan entender mejor los fenómenos económicos y orientar decisiones informadas.',
+    'more.tecnico.p5':
+      'En última instancia, la inquietud se articula en torno a la pregunta de qué mecanismos económicos parecen funcionar y cuáles no, en qué contextos y bajo qué condiciones. A partir de ahí, el desarrollo técnico y el análisis cuantitativo son medios necesarios, aunque quizá no suficientes, para aproximarse a esa respuesta.',
+    // Columna reflexiva/vocacional de la página "Más" — ídem.
+    'more.reflexivo.p1':
+      'Para muchos de nosotros, la vocación no brota sin más, se descubre haciendo, y en ese camino, hay etapas.',
+    'more.reflexivo.p2':
+      'A veces, más que una carrera profesional, recorremos un viaje de búsqueda y conocimiento en el que no sólo se trata de encontrar respuestas, sino de hacerse las preguntas correctas, como buenos investigadores.',
+    'more.reflexivo.p3':
+      'Descartar las quimeras, hacerse compatible con la realidad y no por eso dejar de maravillarse ante lo nuevo por descubrir.',
+    'more.reflexivo.p4':
+      'Y es que, más que dominar una técnica u otra, el saber parece nacer de la curiosidad insaciable; más que acumular medallas o un repertorio tecnocientífico de fórmulas y códigos, es no dejar de andar, mirando y mirando.',
     // proyecto trading-bot
       'projects.items.trading-bot.title': 'Modelización predictiva del EURUSD y machine learning',
     'projects.items.trading-bot.body': 'Aproximación al trading algorítmico con Python mediante métodos estadísticos y de aprendizaje automático.',
@@ -252,10 +273,30 @@
         'projects.items.llegadas-turisticas.title': 'Analysis of the tourism arrivals cycle in Spain',
     'projects.items.llegadas-turisticas.body': 'Study on the Spanish tourism market cycle and predictive estimates with different techniques, working document in Quarto.',
     'contact.title': 'Contact',
-    'contact.intro': 'Content pending (Phase 5).',
+    'contact.intro': 'Got a complex data problem, a research question, or a project in mind? Let\'s talk.',
  
     'more.title': 'More about me',
     'more.name': 'Francisco Vicente Lasa',
     'more.body': 'Provisional content about me.',
+    // Technical/quantitative column of the "More" page.
+    'more.tecnico.p1':
+      'My professional path sits at the intersection of applied economics, research, data analytics, and the development of technical solutions aimed at decision-making.',
+    'more.tecnico.p2':
+      'It stems from an early interest in understanding the determinants of economic development and the processes behind value creation — not only from a theoretical standpoint, but also through direct contact with concrete realities, from rural agrarian settings to innovation ecosystems, evolving toward an increasingly quantitative, systematic, and reproducible approach to economic analysis.',
+    'more.tecnico.p3':
+      'This evolution follows from the realization that major economic problems, such as persistent poverty and divergent growth across countries, cannot be addressed from dogmatic positions alone; they require tools capable of capturing complex dynamics, heterogeneity, and non-linear relationships. In this context, statistics, econometrics, and computation are not ends in themselves, but instruments to formalize questions, test hypotheses, and generate useful evidence.',
+    'more.tecnico.p4':
+      'In a setting where complexity and uncertainty are unavoidable and growing, the goal is not so much to reach definitive truths as to build analytical frameworks and concrete contributions that help us better understand economic phenomena and inform decisions.',
+    'more.tecnico.p5':
+      'Ultimately, the underlying question is which economic mechanisms seem to work and which do not, in what contexts, and under what conditions. From there, technical development and quantitative analysis are necessary — if perhaps not sufficient — means of approaching that answer.',
+    // Reflective/vocational column of the "More" page.
+    'more.reflexivo.p1':
+      'For many of us, vocation does not simply appear; it is discovered by doing, and along that path there are stages.',
+    'more.reflexivo.p2':
+      'Sometimes, more than a career, we walk a journey of search and knowledge in which the point is not only to find answers, but to ask the right questions, like good researchers do.',
+    'more.reflexivo.p3':
+      'Setting aside illusions, making peace with reality, and still not losing the capacity to marvel at what is left to discover.',
+    'more.reflexivo.p4':
+      'More than mastering one technique or another, knowledge seems to be born of insatiable curiosity; more than collecting accolades or a technoscientific repertoire of formulas and code, it is about never stopping — looking, and looking again.',
   },
  };
