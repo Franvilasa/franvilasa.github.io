@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import LegacyCarousel from '../../components/LegacyCarousel.astro';
 import { projects } from '../../data/projects';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 
@@ -25,6 +26,8 @@ const t = useTranslations(lang);
       />
     ))}
   </div>
+
+  <LegacyCarousel lang={lang} />
 </BaseLayout>
 
 <style>

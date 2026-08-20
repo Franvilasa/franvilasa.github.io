@@ -1,0 +1,132 @@
+---
+// Componente: carrusel de "otros proyectos anteriores"
+// Recorre la lista de legacyProjects.ts y pinta una tarjeta por cada grupo
+import { legacyProjects } from "../data/legacyProjects";
+
+// lang decide si se muestra el texto en español o inglés (lo pasa la página que use este componente)
+const { lang = "es" } = Astro.props;
+---
+
+<section class="legacy-carousel">
+  <h2>{lang === "en" ? "Other earlier projects" : "Otros proyectos anteriores"}</h2>
+  <p class="legacy-subtitle">
+    {lang === "en"
+      ? 'Rural development and Innovation/entrepreneurship'
+      : '"Desarrollo rural" e "Innovación/emprendimiento'}
+  </p>
+
+  <div class="legacy-track-wrapper">
+    <!-- Flecha para retroceder manualmente -->
+    <button class="legacy-arrow prev" aria-label="Anterior">‹</button>
+
+    <!-- Contenedor con scroll horizontal: aquí se mueve el carrusel -->
+    <div class="legacy-track" id="legacy-track">
+      {legacyProjects.map((grupo) => (
+        <div class="legacy-item">
+          <!-- Mini-cuadrícula: una imagen o varias, según cuántas tenga el grupo -->
+          <div class="legacy-imagenes" data-count={grupo.imagenes.length}>
+            {grupo.imagenes.map((archivo) => (
+              <img src={`/images/legacy/${archivo}`} alt="" loading="lazy" />
+            ))}
+          </div>
+          <p>{grupo.texto[lang]}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Flecha para avanzar manualmente -->
+    <button class="legacy-arrow next" aria-label="Siguiente">›</button>
+  </div>
+</section>
+
+<style>
+  .legacy-track-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Fila con scroll horizontal suave, con "encaje" automático por tarjeta */
+  .legacy-track {
+    display: flex;
+    gap: var(--space-md, 1rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+  }
+
+  .legacy-item {
+    flex: 0 0 300px; /* ancho fijo de cada tarjeta */
+    scroll-snap-align: start;
+  }
+
+  /* Cuadrícula interna de imágenes: se adapta según cuántas haya */
+  .legacy-imagenes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  /* Si el grupo solo tiene 1 imagen, ocupa todo el ancho sin cuadrícula */
+  .legacy-imagenes[data-count="1"] {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy-imagenes img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  /* Si es imagen única, más alta para que se vea bien */
+  .legacy-imagenes[data-count="1"] img {
+    height: 180px;
+  }
+
+  .legacy-item p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .legacy-arrow {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+  // Lógica del auto-scroll y las flechas manuales, todo en JS puro (sin librerías)
+  const track = document.getElementById("legacy-track");
+
+  if (track) {
+    let autoScroll: ReturnType<typeof setInterval>;
+    const paso = 316; // ancho de tarjeta (300px) + separación (16px)
+
+    // Inicia el desplazamiento automático cada 3.5 segundos
+    const iniciar = () => {
+      autoScroll = setInterval(() => {
+        const llegoAlFinal = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        // Si llega al final, vuelve al principio; si no, avanza un paso
+        track.scrollTo({ left: llegoAlFinal ? 0 : track.scrollLeft + paso, behavior: "smooth" });
+      }, 3500);
+    };
+    const detener = () => clearInterval(autoScroll);
+
+    iniciar();
+
+    // Se pausa mientras el ratón está encima (para poder leer el texto tranquilo)
+    track.addEventListener("mouseenter", detener);
+    track.addEventListener("mouseleave", iniciar);
+
+    // Flechas: mueven el carrusel manualmente un paso hacia cada lado
+    document.querySelector(".legacy-arrow.prev")?.addEventListener("click", () => {
+      track.scrollBy({ left: -paso, behavior: "smooth" });
+    });
+    document.querySelector(".legacy-arrow.next")?.addEventListener("click", () => {
+      track.scrollBy({ left: paso, behavior: "smooth" });
+    });
+  }
+</script>
